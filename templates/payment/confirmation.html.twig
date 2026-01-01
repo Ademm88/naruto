@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Order Confirmation{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .confirmation-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1.5rem;
+        }
+        .order-details {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.5rem;
+        }
+        .order-details p {
+            margin-bottom: 0.5rem;
+        }
+        .btn-print {
+            margin-right: 0.5rem;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="confirmation-container">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1 class="mb-4">Thank You for Your Order!</h1>
+            <p class="lead">Your payment was successful and your order has been placed.</p>
+            
+            <div class="order-details">
+                <h5 class="mb-3">Order #{{ payment.id }}</h5>
+                <p><strong>Date:</strong> {{ payment.createdAt|date('F j, Y \a\t g:i A') }}</p>
+                <p><strong>Payment Method:</strong> 
+                    {% if payment.method == 'credit_card' %}
+                        Credit Card
+                    {% elseif payment.method == 'paypal' %}
+                        PayPal
+                    {% else %}
+                        {{ payment.method|capitalize }}
+                    {% endif %}
+                </p>
+                <p><strong>Amount Paid:</strong> ${{ payment.amount|number_format(2) }}</p>
+                <p><strong>Status:</strong> 
+                    <span class="badge bg-success">{{ payment.status|capitalize }}</span>
+                </p>
+                {% if payment.transactionId %}
+                    <p><strong>Transaction ID:</strong> {{ payment.transactionId }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="mt-4">
+                <p>We've sent a confirmation email to <strong>{{ app.user.email }}</strong> with your order details.</p>
+                <p>If you have any questions about your order, please contact our support team.</p>
+            </div>
+            
+            <div class="mt-5">
+                <a href="{{ path('app_home') }}" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </a>
+                <button onclick="window.print()" class="btn btn-outline-secondary">
+                    <i class="fas fa-print me-2"></i>Print Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Add any additional JavaScript for the confirmation page here
+        document.addEventListener('DOMContentLoaded', function() {
+            // You can add any client-side functionality here
+        });
+    </script>
+{% endblock %}
