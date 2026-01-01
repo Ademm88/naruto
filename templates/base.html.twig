@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="">
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Restaurant App{% endblock %}</title>
@@ -31,7 +31,7 @@
                     <a href="{{ path('app_checkout_payment') }}">Payment</a>
                     <a href="{{ path('app_logout') }}">Logout</a>
                 {% endif %}
-                <a href="{{ path('app_ahmed') }}">Ahmed</a>
+
             </nav>
 
             {% for type, messages in app.flashes %}
